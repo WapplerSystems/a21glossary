@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" datatype="plaintext">
+		<header/>
+		<body>
+			<trans-unit id="label_acronym">
+				<target>acronyme de</target>
+			</trans-unit>
+			<trans-unit id="abbreviation_acronym">
+				<target>abbréviation de</target>
+			</trans-unit>
+			<trans-unit id="definition_acronym">
+				<target>définition</target>
+			</trans-unit>
+
+			<trans-unit id="all_chars">
+				<target>Voir tout le glossaire</target>
+			</trans-unit>
+			<trans-unit id="search">
+				<target>Rechercher le terme :</target>
+			</trans-unit>
+			<trans-unit id="search_button">
+				<target>Recherche</target>
+			</trans-unit>
+			<trans-unit id="type.span">
+				<target>Élément pour :</target>
+			</trans-unit>
+			<trans-unit id="type.dfn">
+				<target>Définition :</target>
+			</trans-unit>
+			<trans-unit id="type.acronym">
+				<target>Acronyme de :</target>
+			</trans-unit>
+			<trans-unit id="type.abbr">
+				<target>Abbréviation de :</target>
+			</trans-unit>
+			<trans-unit id="paginate_record_count">
+				<target>Affichage des éléments %d à %d</target>
+			</trans-unit>
+			<trans-unit id="paginate_previous">
+				<target>Précédent</target>
+			</trans-unit>
+			<trans-unit id="paginate_next">
+				<target>Suivant</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>
