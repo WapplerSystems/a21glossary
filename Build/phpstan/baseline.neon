@@ -1,0 +1,91 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Class GeorgRinger\\NumberedPagination\\NumberedPagination not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: ../../Classes/Controller/GlossaryController.php
+
+		-
+			message: '#^PHPDoc tag @return with type void is incompatible with native type Psr\\Http\\Message\\ResponseInterface\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: ../../Classes/Controller/GlossaryController.php
+
+		-
+			message: '#^Property WapplerSystems\\A21glossary\\Domain\\Model\\Glossary\:\:\$description \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: ../../Classes/Domain/Model/Glossary.php
+
+		-
+			message: '#^Property WapplerSystems\\A21glossary\\Domain\\Model\\Glossary\:\:\$language \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: ../../Classes/Domain/Model/Glossary.php
+
+		-
+			message: '#^Property WapplerSystems\\A21glossary\\Domain\\Model\\Glossary\:\:\$link \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: ../../Classes/Domain/Model/Glossary.php
+
+		-
+			message: '#^Property WapplerSystems\\A21glossary\\Domain\\Model\\Glossary\:\:\$longversion \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: ../../Classes/Domain/Model/Glossary.php
+
+		-
+			message: '#^Property WapplerSystems\\A21glossary\\Domain\\Model\\Glossary\:\:\$short \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: ../../Classes/Domain/Model/Glossary.php
+
+		-
+			message: '#^Property WapplerSystems\\A21glossary\\Domain\\Model\\Glossary\:\:\$shortcut \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: ../../Classes/Domain/Model/Glossary.php
+
+		-
+			message: '#^Property WapplerSystems\\A21glossary\\Domain\\Model\\Glossary\:\:\$shorttype \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: ../../Classes/Domain/Model/Glossary.php
+
+		-
+			message: '#^Method WapplerSystems\\A21glossary\\Domain\\Repository\\GlossaryRepository\:\:findAll\(\) should return array\|\(iterable\<WapplerSystems\\A21glossary\\Domain\\Model\\Glossary\>&TYPO3\\CMS\\Extbase\\Persistence\\QueryResultInterface\) but returns TYPO3\\CMS\\Extbase\\Persistence\\QueryResultInterface\<int, TYPO3\\CMS\\Extbase\\DomainObject\\DomainObjectInterface\>\.$#'
+			identifier: return.type
+			count: 1
+			path: ../../Classes/Domain/Repository/GlossaryRepository.php
+
+		-
+			message: '#^Method WapplerSystems\\A21glossary\\Domain\\Repository\\GlossaryRepository\:\:findAllWithChar\(\) should return array\|\(iterable\<WapplerSystems\\A21glossary\\Domain\\Model\\Glossary\>&TYPO3\\CMS\\Extbase\\Persistence\\QueryResultInterface\) but returns TYPO3\\CMS\\Extbase\\Persistence\\QueryResultInterface\<int, TYPO3\\CMS\\Extbase\\DomainObject\\DomainObjectInterface\>\.$#'
+			identifier: return.type
+			count: 1
+			path: ../../Classes/Domain/Repository/GlossaryRepository.php
+
+		-
+			message: '#^Method WapplerSystems\\A21glossary\\Domain\\Repository\\GlossaryRepository\:\:findAllWithQuery\(\) should return array\|\(iterable\<WapplerSystems\\A21glossary\\Domain\\Model\\Glossary\>&TYPO3\\CMS\\Extbase\\Persistence\\QueryResultInterface\) but returns TYPO3\\CMS\\Extbase\\Persistence\\QueryResultInterface\<int, TYPO3\\CMS\\Extbase\\DomainObject\\DomainObjectInterface\>\.$#'
+			identifier: return.type
+			count: 1
+			path: ../../Classes/Domain/Repository/GlossaryRepository.php
+
+		-
+			message: '#^Constructor of class WapplerSystems\\A21glossary\\Processor has an unused parameter \$overrideConf\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: ../../Classes/Processor.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: ../../Classes/Processor.php
+
+		-
+			message: '#^Parameter \#2 \$item of static method TYPO3\\CMS\\Core\\Utility\\GeneralUtility\:\:inList\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../../Classes/Processor.php

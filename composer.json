@@ -27,6 +27,9 @@
         "typo3/cms-fluid": "^14.3",
         "typo3/cms-frontend": "^14.3"
     },
+    "require-dev": {
+        "wapplersystems/typo3-security": "dev-main"
+    },
     "autoload": {
         "psr-4": {
             "WapplerSystems\\A21glossary\\": "Classes"
@@ -34,7 +37,30 @@
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "a21glossary"
+            "extension-key": "a21glossary",
+            "web-dir": ".Build/public"
         }
+    },
+    "config": {
+        "vendor-dir": ".Build/vendor",
+        "bin-dir": ".Build/bin",
+        "allow-plugins": {
+            "phpstan/extension-installer": true,
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        }
+    },
+    "repositories": [
+        {
+            "name": "typo3-security",
+            "type": "vcs",
+            "url": "https://github.com/WapplerSystems/typo3-security"
+        }
+    ],
+    "scripts": {
+        "security": "typo3-security"
+    },
+    "scripts-descriptions": {
+        "security": "Security checks (wapplersystems/typo3-security): composer audit, Psalm taint analysis, PHPStan, Semgrep"
     }
 }
