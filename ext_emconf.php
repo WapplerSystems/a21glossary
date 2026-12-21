@@ -13,7 +13,7 @@
 $EM_CONF['a21glossary'] = [
     'title' => 'A21 Glossary',
     'description' => 'A21 Glossary - automatic conversion of all abbreviations and acronyms in the special tags for accessibility issues',
-    'version' => '12.0.3',
+    'version' => '12.0.4',
     'category' => 'fe',
     'constraints' => [
         'depends' => [

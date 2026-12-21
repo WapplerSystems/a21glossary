@@ -12,6 +12,7 @@ use TYPO3\CMS\Core\Utility\ArrayUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
+use WapplerSystems\A21glossary\Utility\MarkupUtility;
 use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
 
 /**
@@ -195,17 +196,18 @@ abstract class AbstractProcessor implements SingletonInterface
                 $cObj->data = $item;
 
                 // set item language
-                if ($item['language'] && $language->getTwoLetterIsoCode() !== $item['language']) {
-                    $lang = ((int)$this->config['noLang'] ? '' : (' lang="' . $item['language'] . '"'))
-                        . ((int)$this->config['xmlLang'] ? (' xml:lang="' . $item['language'] . '"') : '');
+                $itemLanguage = MarkupUtility::language($item['language'] ?? '');
+                if ($itemLanguage !== '' && $language->getTwoLetterIsoCode() !== $itemLanguage) {
+                    $lang = ((int)$this->config['noLang'] ? '' : (' lang="' . $itemLanguage . '"'))
+                        . ((int)$this->config['xmlLang'] ? (' xml:lang="' . $itemLanguage . '"') : '');
                 } else {
                     $lang = '';
                 }
 
                 // set item type
-                $element = trim(htmlspecialchars(strip_tags($item['shorttype']), ENT_QUOTES));
-                $titleText = trim(htmlspecialchars(strip_tags($item['longversion']), ENT_QUOTES));
-                $title = $item['longversion'] ? (' title="' . $titleText . '"') : '';
+                $element = MarkupUtility::element($item['shorttype'] ?? '');
+                $titleText = MarkupUtility::quoteReplacement(MarkupUtility::attribute($item['longversion'] ?? ''));
+                $title = $titleText !== '' ? (' title="' . $titleText . '"') : '';
 
                 // those can be retrieved later with stdwrap
                 $GLOBALS['TSFE']->register['lang'] = $lang;
@@ -237,10 +239,11 @@ abstract class AbstractProcessor implements SingletonInterface
 
                 // create and wrap replacement
                 // decide to preserve case of the displayed word in the content
+                $short = MarkupUtility::quoteReplacement(MarkupUtility::text($item['short']));
                 if ($item['force_preservecase']) {
-                    $replacement = ((int)$item['force_preservecase'] === 1 ? '$1' : $item['short']);
+                    $replacement = ((int)$item['force_preservecase'] === 1 ? '$1' : $short);
                 } else {
-                    $replacement = ((int)$this->config['preserveCase'] ? '$1' : $item['short']);
+                    $replacement = ((int)$this->config['preserveCase'] ? '$1' : $short);
                 }
 
                 $replacement = trim($cObj->stdWrap($replacement, $this->config[$element . '.']));
