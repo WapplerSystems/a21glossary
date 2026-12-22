@@ -36,6 +36,12 @@ jobs:
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "not a version: $VERSION" >&2; exit 1; fi
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
+      - name: Checkout the tag
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: refs/tags/${{ steps.version.outputs.version }}
+          persist-credentials: false
+
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
@@ -53,6 +59,5 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           tailor ter:publish \
-            --artefact "${REPOSITORY_URL}/archive/${VERSION}.zip" \
             --comment "Released version ${VERSION} of EXT:${TYPO3_EXTENSION_KEY}. See ${REPOSITORY_URL}/releases/tag/${VERSION} for details." \
             "${VERSION}"
