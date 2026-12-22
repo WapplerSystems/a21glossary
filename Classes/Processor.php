@@ -27,6 +27,7 @@ namespace WapplerSystems\A21glossary;
  ***************************************************************/
 
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\FrontendRestrictionContainer;
 use TYPO3\CMS\Core\Html\HtmlParser;
@@ -227,6 +228,7 @@ class Processor
                 }
 
                 $replacement = trim($cObj->stdWrap($replacement, $this->config[$element] ?? []));
+                // nosemgrep: typo3-raw-sql-from-input -- HTML markup, not SQL; $element comes from MarkupUtility::element()
                 $replacement = ' <' . $element . $lang . $title . '> ' . $replacement . ' </' . $element . '> ';
 
                 if ($generateLink) {
@@ -410,8 +412,8 @@ class Processor
         $query->setRestrictions(GeneralUtility::makeInstance(FrontendRestrictionContainer::class));
         $query = $query->select('*')->from('tx_a21glossary_main')
             ->where(
-                $query->expr()->in('pid', $aPidList),
-                $query->expr()->in('sys_language_uid', [-1, $languageUid])
+                $query->expr()->in('pid', $query->createNamedParameter($aPidList, Connection::PARAM_INT_ARRAY)),
+                $query->expr()->in('sys_language_uid', $query->createNamedParameter([-1, $languageUid], Connection::PARAM_INT_ARRAY))
             )
             ->orderBy('short', 'asc');
 
