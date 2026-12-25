@@ -51,6 +51,11 @@ class Processor
     protected $used = [];
     protected $searchMarkers = [];
     protected $replaceMarkers = [];
+    /**
+     * HTML elements without an end tag
+     */
+    private const VOID_ELEMENTS = ['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'];
+
     protected $searchMarkers2 = [];
     protected $replaceMarkers2 = [];
     protected $piVars = [];
@@ -320,6 +325,14 @@ class Processor
                 foreach ($excludeTags as $value) {
                     $patternValue = preg_quote($value, '#');
 
+                    // Void elements (input, img, …) have no end tag. Marking only their start would open an
+                    // exclusion block that never closes, and the block splitter then skips the whole page.
+                    if (\in_array(strtolower($value), self::VOID_ELEMENTS, true)) {
+                        $this->searchMarkers2[] = '#<' . $patternValue . '\b[^>]*>#';
+                        $this->replaceMarkers2[] = '<a21glossex>$0</a21glossex>';
+                        continue;
+                    }
+
                     // b is for word boundary
                     $this->searchMarkers2[] = '#<' . $patternValue . '\b#';
                     $this->replaceMarkers2[] = '<a21glossex><' . $patternValue;
@@ -353,7 +366,7 @@ class Processor
             $body = $this->splitAndReplace($body);
 
             // final marker handling
-            if ($this->config['keepGlossaryMarkers']) {
+            if ($this->config['keepGlossaryMarkers'] ?? false) {
 
                 $body = str_replace(
                     ['<a21glossary>', '</a21glossary>', '<a21glossex>', '</a21glossex>'],
